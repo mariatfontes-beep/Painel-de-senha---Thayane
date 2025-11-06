@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Vida+ — Atendimento</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Clínica +Vida</h1>
+    <p>Atendimento Humanizado</p>
+    <div id="clock"></div>
+  </header>
+
+  <main>
+    <section id="senha-section" class="card">
+      <h2>Gerar Senha</h2>
+      <div class="botoes">
+        <button class="btn preferencial" onclick="gerarSenha('preferencial')">Preferencial</button>
+        <button class="btn normal" onclick="gerarSenha('normal')">Normal</button>
+        <button class="btn virtual" onclick="abrirAgendamento()">Agendar Virtual</button>
+      </div>
+    </section>
+
+    <section id="fila-section" class="card">
+      <h2>Fila de Atendimento</h2>
+      <div id="fila" class="fila"></div>
+    </section>
+
+    <section id="atendimento-section" class="card destaque">
+      <h2>Atendimento Atual</h2>
+      <div id="atual" class="atual">Nenhum atendimento em andamento.</div>
+      <button class="btn chamar" onclick="chamarProximo()">Chamar Próximo</button>
+    </section>
+
+    <section id="relatorio-section" class="card">
+      <h2>Relatório TMA (Tempo Médio de Atendimento)</h2>
+      <div id="relatorio" class="relatorio">Sem dados ainda.</div>
+    </section>
+  </main>
+
+  <div id="modal-agendamento" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="fecharAgendamento()">&times;</span>
+      <h2>Agendar Atendimento Virtual</h2>
+      <label>Nome: <input type="text" id="nomeAgendamento" placeholder="Digite seu nome"></label>
+      <label>Data: <input type="date" id="dataAgendamento"></label>
+      <label>Hora: <input type="time" id="horaAgendamento"></label>
+      <button class="btn salvar" onclick="salvarAgendamento()">Salvar</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Clínica Vida+ | Sistema de Atendimento</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
